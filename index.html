@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Year 10 &amp; 10A Maths Studio · 维州十年级数学精讲</title>
+  <meta name="description" content="Victorian Curriculum V2.0 Year 10 & 10A bilingual maths studio with curated external video lessons, interactive diagrams, and worked practice questions.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Y10 Maths">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">y=x²</div>
+        <div class="brand-text">
+          <div class="brand-title">Year 10 &amp; 10A Maths Studio</div>
+          <div class="brand-sub">Victorian Curriculum V2.0 · VCE Methods 衔接</div>
+        </div>
+      </div>
+      <button id="lang-toggle" class="lang-btn" type="button" aria-label="Toggle bilingual mode">中英双语</button>
+    </header>
+
+    <main id="app-main" class="app-main" tabindex="-1"></main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-btn" data-tab="today" type="button">
+        <span class="nav-icon" aria-hidden="true">☀</span>
+        <span class="nav-label">今日一课</span>
+      </button>
+      <button class="nav-btn" data-tab="library" type="button">
+        <span class="nav-icon" aria-hidden="true">▤</span>
+        <span class="nav-label">完整大纲</span>
+      </button>
+      <button class="nav-btn" data-tab="review" type="button">
+        <span class="nav-icon" aria-hidden="true">↻</span>
+        <span class="nav-label">错题与术语</span>
+        <span id="review-badge" class="nav-badge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Year 10 & 10A Maths Studio · 维州十年级数学精讲",
+  "short_name": "Y10 Maths",
+  "description": "Victorian Curriculum V2.0 Year 10 & 10A bilingual maths lessons, verified external video guides, interactive diagrams, and worked practice exercises.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
