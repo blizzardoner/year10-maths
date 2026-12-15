@@ -3,7 +3,7 @@
 面向澳洲维多利亚州中学 **Year 10 & 10A**（衔接未来 **VCE Mathematical Methods**）的中英双语互动数学学习 PWA。
 
 - **在线地址（可安装到 iPhone 主屏幕）**：https://blizzardoner.github.io/year10-maths/
-- **内容规模**：8 大章节 · 32 节精讲课程 · 32 幅定制 SVG 数学图解 · 85 条实测有效外部教学视频链接 · 128 道带双语解析的交互习题 · 128 张澳洲数学原版术语闪卡。
+- **内容规模**：8 大章节 · 32 节精讲课程 · 32 幅定制 SVG 数学图解 · 96 条严选高清外部教学视频（The Organic Chemistry Tutor / Cognito / NancyPi / 3Blue1Brown / StatQuest / Khan Academy 等，每课 3 条）· 128 道带双语解析的交互习题 · 128 张澳洲数学原版术语闪卡。
 - **隐私设计**：无账号、无追踪、无广告，学习进度、视频记录、错题本与术语复习仅存储在本地浏览器 `localStorage`。
 
 ## iPhone 安装为 App

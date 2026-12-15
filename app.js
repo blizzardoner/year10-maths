@@ -394,39 +394,44 @@ function renderLessonView() {
     </section>
 
     <section class="card">
-      <h2>External Video Lessons &amp; Interactive Lab <span class="zh-text">· 精选外部教学视频与互动实验室</span></h2>
-      <div class="zh-sub zh-text">所有外部视频均来自澳洲/国际名师真实频道（Eddie Woo、Joel Speranza、Khan Academy 等），点击外链直达 YouTube，也可页内展开预览。</div>
+      <h2>External Video Lessons &amp; Interactive Lab <span class="zh-text">· 精选高清教学视频与互动实验室</span></h2>
+      <div class="zh-sub zh-text">全部严选高制作英文数学名师频道（The Organic Chemistry Tutor、Cognito、NancyPi、3Blue1Brown、StatQuest、Khan Academy 等），每课均配动画直觉课与手写例题精讲。</div>
       <div class="video-grid">
         ${lesson.videos
           .map((v, vi) => {
             const watched = Boolean(state.watchedVideos[v.url]);
             const ytId = extractYouTubeId(v.url);
+            const canEmbed = ytId && window.location.protocol !== 'file:';
             const embedKey = `${lesson.id}-v${vi}`;
             const embedOpen = ui.openEmbeds.has(embedKey);
             return `
               <div class="video-card ${watched ? 'watched' : ''}">
                 <div class="video-top">
                   <div>
-                    <span class="video-author">▶ ${esc(v.author)}</span>
+                    <div class="video-meta-row">
+                      <span class="video-author">▶ ${esc(v.author)}</span>
+                      ${v.duration ? `<span class="video-meta-chip">⏱ ${esc(v.duration)}</span>` : ''}
+                      ${v.viewsLabel ? `<span class="video-meta-chip">★ ${esc(v.viewsLabel)}</span>` : ''}
+                    </div>
                     <div class="video-title">${esc(v.title)}</div>
                     <div class="video-focus zh-text">${esc(v.focusZh)}</div>
                   </div>
                 </div>
                 <div class="video-actions">
-                  <a class="btn btn-primary" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">在 YouTube 观看 ↗</a>
                   ${
-                    ytId
-                      ? `<button class="btn btn-soft" data-toggle-embed="${esc(embedKey)}" type="button">${embedOpen ? '收起预览' : '页内预览 ▶'}</button>`
+                    canEmbed
+                      ? `<button class="btn btn-primary" data-toggle-embed="${esc(embedKey)}" type="button">${embedOpen ? '收起播放' : '▶ 页内播放'}</button>`
                       : ''
                   }
+                  <a class="btn ${canEmbed ? 'btn-soft' : 'btn-primary'}" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">在 YouTube 观看 ↗</a>
                   <button class="btn ${watched ? 'btn-emerald' : 'btn-secondary'}" data-toggle-watch="${esc(v.url)}" type="button">
                     ${watched ? '✓ 已看完 Watched' : '标记已看'}
                   </button>
                 </div>
                 ${
-                  embedOpen && ytId
+                  embedOpen && canEmbed
                     ? `<div class="embed-box">
-                        <iframe src="https://www.youtube-nocookie.com/embed/${esc(ytId)}" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                        <iframe src="https://www.youtube-nocookie.com/embed/${esc(ytId)}?rel=0" title="${esc(v.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                       </div>`
                     : ''
                 }
